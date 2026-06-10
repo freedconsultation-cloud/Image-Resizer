@@ -243,38 +243,40 @@ export default function ImageResizerPage() {
                 Dimensions
               </p>
 
-              <div className="flex flex-wrap items-end gap-3">
-                <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "var(--text-muted)" }}>Width (px)</label>
-                  <input
-                    type="number"
-                    value={width}
-                    onChange={(e) => onWidthChange(e.target.value)}
-                    className="w-28 px-3 py-2 rounded-lg text-sm outline-none"
-                    style={{ background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--foreground)" }}
-                  />
-                </div>
-                <span className="text-lg pb-1.5" style={{ color: "var(--text-muted)" }}>×</span>
-                <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "var(--text-muted)" }}>Height (px)</label>
-                  <input
-                    type="number"
-                    value={height}
-                    onChange={(e) => onHeightChange(e.target.value)}
-                    className="w-28 px-3 py-2 rounded-lg text-sm outline-none"
-                    style={{ background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--foreground)" }}
-                  />
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3">
+                <div className="flex items-end gap-2 sm:gap-3">
+                  <div className="flex-1 sm:flex-none space-y-1">
+                    <label className="text-xs" style={{ color: "var(--text-muted)" }}>Width (px)</label>
+                    <input
+                      type="number"
+                      value={width}
+                      onChange={(e) => onWidthChange(e.target.value)}
+                      className="w-full sm:w-28 px-3 py-2 rounded-lg text-sm outline-none"
+                      style={{ background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--foreground)" }}
+                    />
+                  </div>
+                  <span className="text-lg pb-2" style={{ color: "var(--text-muted)" }}>×</span>
+                  <div className="flex-1 sm:flex-none space-y-1">
+                    <label className="text-xs" style={{ color: "var(--text-muted)" }}>Height (px)</label>
+                    <input
+                      type="number"
+                      value={height}
+                      onChange={(e) => onHeightChange(e.target.value)}
+                      className="w-full sm:w-28 px-3 py-2 rounded-lg text-sm outline-none"
+                      style={{ background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--foreground)" }}
+                    />
+                  </div>
                 </div>
                 <button
                   onClick={() => setLockAspect((v) => !v)}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all w-full sm:w-auto"
                   style={
                     lockAspect
                       ? { background: "var(--accent-bg)", border: "1px solid var(--accent)", color: "var(--accent)" }
                       : { background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-muted)" }
                   }
                 >
-                  {lockAspect ? "🔒" : "🔓"} Aspect ratio
+                  {lockAspect ? "🔒" : "🔓"} Lock aspect ratio
                 </button>
               </div>
 
@@ -310,7 +312,7 @@ export default function ImageResizerPage() {
                       max={100}
                       value={quality}
                       onChange={(e) => setQuality(Number(e.target.value))}
-                      className="w-32 accent-[#F88379]"
+                      className="w-full sm:w-40 accent-[#F88379]"
                     />
                   </div>
                 )}
@@ -335,17 +337,14 @@ export default function ImageResizerPage() {
             className="rounded-xl overflow-hidden"
             style={{ border: "1px solid var(--border)" }}
           >
+            {/* Header */}
             <div
               className="flex items-center justify-between px-5 py-3"
               style={{ background: "var(--surface-2)", borderBottom: "1px solid var(--border)" }}
             >
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--accent)" }}>Result</p>
-                <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
-                  {resizedW} × {resizedH}px · {format === "jpeg" ? "JPG" : format.toUpperCase()}
-                  {format !== "png" && ` · ${quality}% quality`}
-                </p>
-              </div>
+              <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--accent)" }}>
+                Comparison
+              </p>
               <button
                 onClick={download}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-opacity hover:opacity-80"
@@ -354,27 +353,68 @@ export default function ImageResizerPage() {
                 ↓ Download
               </button>
             </div>
-            {/* Preview */}
+
+            {/* Side-by-side */}
             <div
-              className="flex items-center justify-center p-4"
+              className="grid grid-cols-1 sm:grid-cols-2"
               style={{ background: "var(--surface)" }}
             >
-              {/* Checkerboard for transparency */}
+              {/* Original */}
               <div
-                className="relative rounded-lg overflow-hidden max-w-full"
-                style={{
-                  backgroundImage: "linear-gradient(45deg, #374151 25%, transparent 25%), linear-gradient(-45deg, #374151 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #374151 75%), linear-gradient(-45deg, transparent 75%, #374151 75%)",
-                  backgroundSize: "16px 16px",
-                  backgroundPosition: "0 0, 0 8px, 8px -8px, -8px 0px",
-                  backgroundColor: "#1f2937",
-                }}
+                className="flex flex-col"
+                style={{ borderRight: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}
               >
-                <img
-                  src={resizedSrc}
-                  alt="Resized preview"
-                  className="max-h-80 max-w-full object-contain block"
-                  style={{ maxWidth: "100%" }}
-                />
+                <div
+                  className="px-4 py-2 text-center"
+                  style={{ borderBottom: "1px solid var(--border)", background: "var(--surface-2)" }}
+                >
+                  <p className="text-xs font-semibold" style={{ color: "var(--foreground)" }}>Original</p>
+                  <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>{originalW} × {originalH}px</p>
+                </div>
+                <div
+                  className="flex items-center justify-center p-4 flex-1"
+                  style={{
+                    backgroundImage: "linear-gradient(45deg, #374151 25%, transparent 25%), linear-gradient(-45deg, #374151 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #374151 75%), linear-gradient(-45deg, transparent 75%, #374151 75%)",
+                    backgroundSize: "16px 16px",
+                    backgroundPosition: "0 0, 0 8px, 8px -8px, -8px 0px",
+                    backgroundColor: "#1f2937",
+                  }}
+                >
+                  <img
+                    src={originalSrc!}
+                    alt="Original"
+                    className="max-h-72 max-w-full object-contain block rounded"
+                  />
+                </div>
+              </div>
+
+              {/* Resized */}
+              <div className="flex flex-col">
+                <div
+                  className="px-4 py-2 text-center"
+                  style={{ borderBottom: "1px solid var(--border)", background: "var(--surface-2)" }}
+                >
+                  <p className="text-xs font-semibold" style={{ color: "var(--foreground)" }}>Resized</p>
+                  <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
+                    {resizedW} × {resizedH}px · {format === "jpeg" ? "JPG" : format.toUpperCase()}
+                    {format !== "png" && ` · ${quality}%`}
+                  </p>
+                </div>
+                <div
+                  className="flex items-center justify-center p-4 flex-1"
+                  style={{
+                    backgroundImage: "linear-gradient(45deg, #374151 25%, transparent 25%), linear-gradient(-45deg, #374151 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #374151 75%), linear-gradient(-45deg, transparent 75%, #374151 75%)",
+                    backgroundSize: "16px 16px",
+                    backgroundPosition: "0 0, 0 8px, 8px -8px, -8px 0px",
+                    backgroundColor: "#1f2937",
+                  }}
+                >
+                  <img
+                    src={resizedSrc}
+                    alt="Resized"
+                    className="max-h-72 max-w-full object-contain block rounded"
+                  />
+                </div>
               </div>
             </div>
           </div>
